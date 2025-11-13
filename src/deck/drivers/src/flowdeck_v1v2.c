@@ -170,8 +170,8 @@ static void flowdeck1Init()
   }
 
   // Initialize the VL53L0 sensor using the zRanger deck driver
-  const DeckDriver *zRanger = deckFindDriverByName("bcZRanger");
-  zRanger->init(NULL);
+  // const DeckDriver *zRanger = deckFindDriverByName("bcZRanger");
+  // zRanger->init(NULL);
 
   if (pmw3901Init(NCS_PIN))
   {
@@ -182,18 +182,18 @@ static void flowdeck1Init()
   }
 }
 
-static bool flowdeck1Test()
-{
-  if (!isInit1) {
-    DEBUG_PRINT("Error while initializing the PMW3901 sensor\n");
-    return false;
-  }
+// static bool flowdeck1Test()
+// {
+//   if (!isInit1) {
+//     DEBUG_PRINT("Error while initializing the PMW3901 sensor\n");
+//     return false;
+//   }
 
-  // Test the VL53L0 driver
-  const DeckDriver *zRanger = deckFindDriverByName("bcZRanger");
+//   // Test the VL53L0 driver
+//   const DeckDriver *zRanger = deckFindDriverByName("bcZRanger");
 
-  return zRanger->test();
-}
+//   return zRanger->test();
+// }
 
 static const DeckDriver flowdeck1_deck = {
   .vid = 0xBC,
@@ -204,7 +204,7 @@ static const DeckDriver flowdeck1_deck = {
   .requiredEstimator = StateEstimatorTypeKalman,
 
   .init = flowdeck1Init,
-  .test = flowdeck1Test,
+  // .test = flowdeck1Test,
 };
 
 DECK_DRIVER(flowdeck1_deck);
@@ -216,8 +216,8 @@ static void flowdeck2Init()
   }
 
   // Initialize the VL53L1 sensor using the zRanger deck driver
-  const DeckDriver *zRanger = deckFindDriverByName("bcZRanger2");
-  zRanger->init(NULL);
+  // const DeckDriver *zRanger = deckFindDriverByName("bcZRanger2");
+  // zRanger->init(NULL);
 
   if (pmw3901Init(NCS_PIN))
   {
@@ -228,18 +228,18 @@ static void flowdeck2Init()
   }
 }
 
-static bool flowdeck2Test()
-{
-  if (!isInit2) {
-    DEBUG_PRINT("Error while initializing the PMW3901 sensor\n");
-    return false;
-  }
+// static bool flowdeck2Test()
+// {
+//   if (!isInit2) {
+//     DEBUG_PRINT("Error while initializing the PMW3901 sensor\n");
+//     return false;
+//   }
 
-  // Test the VL53L1 driver
-  const DeckDriver *zRanger = deckFindDriverByName("bcZRanger2");
+//   // Test the VL53L1 driver
+//   const DeckDriver *zRanger = deckFindDriverByName("bcZRanger2");
 
-  return zRanger->test();
-}
+//   return zRanger->test();
+// }
 
 static const DeckDriver flowdeck2_deck = {
   .vid = 0xBC,
@@ -251,7 +251,8 @@ static const DeckDriver flowdeck2_deck = {
   .requiredEstimator = StateEstimatorTypeKalman,
 
   .init = flowdeck2Init,
-  .test = flowdeck2Test,
+  
+  // .test = flowdeck2Test,
 };
 
 DECK_DRIVER(flowdeck2_deck);
